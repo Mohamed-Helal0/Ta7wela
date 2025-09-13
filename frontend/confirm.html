@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تحويله - تأكيد العملية</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="logo">
+      <span class="logo-text right">تحويله</span>
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" stroke="#222" stroke-width="0.5" fill="none"/>
+        <path d="M4 12h8" stroke="red" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M20 12h-8" stroke="blue" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text left">Ta7wela</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ad placeholder">مكان إعلان أعلى</div>
+
+    <div class="card">
+      <h2>تأكيد وتحميل إثبات التحويل</h2>
+      <p id="confirmMessage">برجاء تحويل المبلغ إلى الرقم: <strong>01124776993</strong></p>
+
+      <form id="confirmForm" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="vodafone" id="c_vodafone" />
+        <input type="hidden" name="amount" id="c_amount" />
+        <input type="hidden" name="instapayOption" id="c_instapayOption" />
+        <input type="hidden" name="instapayValue" id="c_instapayValue" />
+        <input type="hidden" name="agreed" value="true" />
+
+        <label>ارفع صورة إثبات التحويل (صورة الإيصال)</label>
+        <input type="file" name="proof" accept="image/*" required />
+
+        <div class="hint">بعد الضغط على إتمام العملية ستحصل على رقم مرجعي ويظهر لك تأكيد استلام الطلب.</div>
+
+        <button id="finishBtn" type="submit">إتمام العملية</button>
+      </form>
+
+      <div id="referenceBox" class="hidden">
+        <h3>✅ تم استلام الطلب</h3>
+        <p>رقم مرجعي: <span id="refNum"></span></p>
+        <p>سيتم التحويل خلال 30 دقيقة (حد أقصى ساعتين).</p>
+        <p>رسوم الخدمة: 10 جنيه</p>
+      </div>
+    </div>
+
+    <div class="ad placeholder">مكان إعلان أسفل</div>
+  </main>
+
+  <footer class="footer">© 2025 تحويله</footer>
+</body>
+</html>

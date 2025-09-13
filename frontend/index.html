@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تحويله - الصفحة الرئيسية</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="logo">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 12h8" stroke="red" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 12h-8" stroke="blue" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="10" stroke="#222" stroke-width="0.5" fill="none"/>
+      </svg>
+      <span>تحويله</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ad placeholder">مكان إعلان أعلى الصفحة</div>
+
+    <div class="card">
+      <h2>قبل ما تبدأ</h2>
+      <label class="checkbox-line">
+        <input type="checkbox" id="agree" /> 
+        أوافق على سياسة الخصوصية ورسوم الخدمة (10 جنيه تُخصم من أي عملية) — 
+        <a href="privacy.html" target="_blank">اقرأ السياسة</a>
+      </label>
+
+      <div id="formArea" class="hidden">
+        <form id="transferForm" method="POST" enctype="multipart/form-data">
+          <label>رقم فودافون كاش</label>
+          <input name="vodafone" required placeholder="أدخل رقم فودافون كاش" />
+
+          <label>المبلغ (جنيه)</label>
+          <input name="amount" type="number" required placeholder="أدخل المبلغ" />
+
+          <label>طريقة الاستلام عبر إنستا باي</label>
+          <select id="instapayOption" name="instapayOption" required>
+            <option value="">اختر...</option>
+            <option value="account">رقم الحساب البنكي</option>
+            <option value="phone">الرقم المربوط</option>
+            <option value="alias">معرّف إنستا باي</option>
+          </select>
+
+          <div id="instapayInput" class="hidden">
+            <label id="instapayLabel"></label>
+            <input name="instapayValue" placeholder="" />
+          </div>
+
+          <div class="note">رسوم الخدمة ثابتة: <strong>10 جنيه</strong></div>
+
+          <button id="toConfirm" type="button">المتابعة</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="ad placeholder">مكان إعلان أسفل الصفحة</div>
+  </main>
+
+  <footer class="footer">© 2025 تحويله</footer>
+</body>
+</html>
